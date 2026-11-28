@@ -1,0 +1,525 @@
+/* Palette and typography from wa14. */
+:root {
+  color-scheme: dark;
+  --color-primary: #80c6a9;
+  --color-secondary: #b7adcf;
+  --color-accent: #ecde83;
+  --color-neutral: #4f646f;
+  --color-highlight: #f4faff;
+  --color-background: #111111;
+  --color-bucket-fill: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  --font-primary: "Fredoka", sans-serif;
+  --font-secondary: "Nunito", sans-serif;
+}
+
+/* Page and shared elements */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-highlight);
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+button {
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0.5rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 0.4rem;
+  background: var(--color-background);
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  border-style: dashed;
+  cursor: default;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Full-page panels: stacked on phones, split on wide screens. */
+.plinko-game {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.phone-panel {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+  border-bottom: 1px solid var(--color-neutral);
+  background: var(--color-bucket-fill);
+}
+
+.phone-panel-content {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.plinko-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.plinko-panel-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.game-header {
+  flex-shrink: 0;
+  min-height: 4.75rem;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-neutral);
+}
+
+.game-title {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-primary);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+/* Phone panel heading and game instructions */
+.phone-heading {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.game-help {
+  text-align: center;
+}
+
+.game-instructions {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 1.25rem;
+}
+
+.keyboard-instructions {
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+kbd {
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+}
+
+/* Phone number and backspace */
+.phone-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.phone-entry {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding-block: 1.125rem 0;
+}
+
+#phone-number {
+  min-width: 0;
+}
+
+.phone-digits {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 2.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-digit {
+  width: clamp(1rem, 5.7vw, 3.15rem);
+  height: 3.75rem;
+  display: grid;
+  place-items: center;
+  border-bottom: 2px solid var(--color-secondary);
+}
+
+.current-digit {
+  position: relative;
+  border-bottom-color: var(--color-accent);
+}
+
+.current-digit::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  width: 2px;
+  height: 60%;
+  background: var(--color-accent);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: caret-blink 1s step-end infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.phone-punctuation {
+  width: 0.5rem;
+  text-align: center;
+}
+
+.backspace-button {
+  flex-shrink: 0;
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+/* The empty-number button keeps its hover styling while disabled. */
+button.backspace-button:hover {
+  border-style: solid;
+  border-color: var(--color-secondary);
+  background: var(--color-secondary);
+  color: var(--color-background);
+}
+
+/* Submit is gray when disabled and yellow when enabled. */
+.phone-progress {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.submit-button {
+  width: 100%;
+  min-height: 3.5rem;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-background);
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.submit-button:disabled {
+  border-color: var(--color-neutral);
+  border-style: solid;
+  background: var(--color-neutral);
+  color: var(--color-highlight);
+}
+
+button.submit-button:hover:not(:disabled) {
+  border-color: var(--color-highlight);
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+/* The ball and triangular peg arrangement */
+.plinko-playfield {
+  --peg-size: 0.7rem;
+  --peg-row-gap: 2.75rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(3rem, 1fr) minmax(0, 2fr) minmax(3rem, 1fr);
+  grid-template-areas:
+    "board board board"
+    "bins bins bins"
+    "previous drop next";
+  align-items: center;
+  gap: var(--peg-row-gap) 0.75rem;
+}
+
+.plinko-board {
+  grid-area: board;
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 35rem;
+  /* Ball space, four peg diameters, and three gaps between rows. */
+  height: calc(4.75rem + 4 * var(--peg-size) + 3 * var(--peg-row-gap));
+}
+
+.ball-button {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  border-color: transparent;
+  border-radius: 50%;
+}
+
+.plinko-ball {
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.ball-button:hover .plinko-ball {
+  border-color: var(--color-background);
+  background: var(--color-background);
+}
+
+.peg-triangle {
+  position: absolute;
+  top: 4.75rem;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--peg-row-gap);
+}
+
+.peg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.peg-row:nth-child(1) {
+  width: 20%;
+}
+
+.peg-row:nth-child(2) {
+  width: 40%;
+}
+
+.peg-row:nth-child(3) {
+  width: 60%;
+}
+
+.peg-row:nth-child(4) {
+  width: 80%;
+}
+
+.peg {
+  width: var(--peg-size);
+  height: var(--peg-size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-highlight);
+}
+
+/* Open-topped digit buckets */
+.digit-bins {
+  grid-area: bins;
+  justify-self: center;
+  width: 100%;
+  max-width: 35rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.digit-bin {
+  min-width: 0;
+  min-height: 3.75rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--color-primary);
+  border-top: 0;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background: var(--color-bucket-fill);
+}
+
+.bin-digit {
+  color: var(--color-highlight);
+  font-family: var(--font-primary);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Digit cycling and the mobile drop control */
+.cycle-button {
+  justify-self: center;
+  width: 3rem;
+}
+
+.previous-button {
+  grid-area: previous;
+}
+
+.next-button {
+  grid-area: next;
+}
+
+.drop-button {
+  grid-area: drop;
+  justify-self: center;
+  min-width: 5rem;
+  border-radius: 2rem;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+}
+
+.drop-button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+/* Larger board and side controls on tablets and desktops. */
+@media (min-width: 50rem) {
+  .game-header {
+    min-height: 5.5rem;
+    padding-inline: 2rem;
+  }
+
+  .game-title {
+    font-size: 2.25rem;
+  }
+
+  .phone-panel {
+    padding: 2.5rem 2rem;
+  }
+
+  .plinko-panel-content {
+    padding: 1.5rem;
+  }
+
+  .plinko-playfield {
+    --peg-size: 0.8rem;
+    --peg-row-gap: 4.25rem;
+    max-width: 43rem;
+    margin-inline: auto;
+    grid-template-columns: 3.25rem minmax(0, 35rem) 3.25rem;
+    grid-template-areas:
+      ". board ."
+      "previous bins next";
+  }
+
+  .phone-digits {
+    font-size: 2.2rem;
+  }
+
+  .phone-digit {
+    width: clamp(1rem, 2.15vw, 2.1rem);
+    height: 4.2rem;
+  }
+
+  .digit-bin {
+    min-height: 4.75rem;
+  }
+
+  .bin-digit {
+    font-size: 2rem;
+  }
+
+  .plinko-ball {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+
+  .drop-button {
+    display: none;
+  }
+}
+
+/* A narrower phone panel gives the board more room. */
+@media (min-width: 64rem) {
+  .game-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .phone-panel {
+    padding: clamp(1.25rem, 2.5vw, 2.5rem);
+    border-right: 1px solid var(--color-neutral);
+    border-bottom: 0;
+  }
+
+  /* These flexible rows adjust the heading spacing when the header grows. */
+  .phone-panel-content {
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: minmax(min-content, 1fr) minmax(min-content, 1fr);
+  }
+
+  .phone-heading {
+    align-self: center;
+    font-size: clamp(2.75rem, 4.8vw, 4.5rem);
+  }
+
+  .phone-details {
+    align-self: start;
+  }
+
+  .phone-entry {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backspace-button {
+    transition: none;
+  }
+}

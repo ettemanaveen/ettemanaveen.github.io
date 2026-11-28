@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enter your phone number one Plinko drop at a time.">
+  <title>Plinko | Phone Number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="plinko-game" id="plinko-game" aria-labelledby="phone-heading">
+    <header class="game-header">
+      <p class="game-title" id="game-title">Plinko</p>
+    </header>
+
+    <div class="game-layout">
+      <section class="phone-panel" id="phone-panel" aria-labelledby="phone-heading">
+        <div class="phone-panel-content">
+          <h1 class="phone-heading" id="phone-heading">Enter your<br>phone number</h1>
+
+          <!-- Ten digit slots, grouped like a phone number. -->
+          <div class="phone-details" id="phone-details">
+            <div class="phone-entry" id="phone-entry">
+              <output id="phone-number" aria-labelledby="phone-heading" aria-live="polite" aria-atomic="true">
+                <span class="visually-hidden" id="phone-number-status">No digits entered. 10 digits remaining.</span>
+                <span class="phone-digits" aria-hidden="true">
+                  <span class="phone-punctuation">(</span>
+                  <span class="phone-digit current-digit" id="phone-digit-1"></span>
+                  <span class="phone-digit" id="phone-digit-2"></span>
+                  <span class="phone-digit" id="phone-digit-3"></span>
+                  <span class="phone-punctuation">)</span>
+                  <span class="phone-digit" id="phone-digit-4"></span>
+                  <span class="phone-digit" id="phone-digit-5"></span>
+                  <span class="phone-digit" id="phone-digit-6"></span>
+                  <span class="phone-punctuation">-</span>
+                  <span class="phone-digit" id="phone-digit-7"></span>
+                  <span class="phone-digit" id="phone-digit-8"></span>
+                  <span class="phone-digit" id="phone-digit-9"></span>
+                  <span class="phone-digit" id="phone-digit-10"></span>
+                </span>
+              </output>
+              <button class="backspace-button" id="backspace-button" type="button" aria-label="Delete the last digit" title="Backspace" disabled>
+                <span aria-hidden="true">&#9003;</span>
+              </button>
+            </div>
+
+            <p class="phone-progress" id="phone-progress" aria-live="polite" aria-atomic="true">
+              <span id="filled-digit-count">0</span> of 10 digits filled
+            </p>
+            <button class="submit-button" id="submit-button" type="button" aria-describedby="phone-progress" disabled>Submit</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="plinko-panel" id="plinko-panel" aria-labelledby="game-title">
+        <div class="plinko-panel-content">
+          <div class="plinko-playfield" id="plinko-playfield">
+            <!-- Four rows of pegs lead to five digit buckets. -->
+            <div class="plinko-board" id="plinko-board">
+              <button class="ball-button" id="drop-ball-button" type="button" aria-label="Drop the ball" aria-describedby="game-instructions keyboard-instructions">
+                <span class="plinko-ball" id="plinko-ball" aria-hidden="true"></span>
+              </button>
+
+              <div class="peg-triangle" id="peg-triangle" aria-hidden="true">
+                <div class="peg-row">
+                  <span class="peg" id="peg-1"></span>
+                </div>
+                <div class="peg-row">
+                  <span class="peg" id="peg-2"></span>
+                  <span class="peg" id="peg-3"></span>
+                </div>
+                <div class="peg-row">
+                  <span class="peg" id="peg-4"></span>
+                  <span class="peg" id="peg-5"></span>
+                  <span class="peg" id="peg-6"></span>
+                </div>
+                <div class="peg-row">
+                  <span class="peg" id="peg-7"></span>
+                  <span class="peg" id="peg-8"></span>
+                  <span class="peg" id="peg-9"></span>
+                  <span class="peg" id="peg-10"></span>
+                </div>
+              </div>
+            </div>
+
+            <ol class="digit-bins" id="digit-bins" aria-label="Digit buckets, from left to right">
+              <li class="digit-bin" id="digit-bin-1">
+                <span class="visually-hidden">Bucket 1: </span>
+                <span class="bin-digit" id="bin-digit-1">1</span>
+              </li>
+              <li class="digit-bin" id="digit-bin-2">
+                <span class="visually-hidden">Bucket 2: </span>
+                <span class="bin-digit" id="bin-digit-2">2</span>
+              </li>
+              <li class="digit-bin" id="digit-bin-3">
+                <span class="visually-hidden">Bucket 3: </span>
+                <span class="bin-digit" id="bin-digit-3">3</span>
+              </li>
+              <li class="digit-bin" id="digit-bin-4">
+                <span class="visually-hidden">Bucket 4: </span>
+                <span class="bin-digit" id="bin-digit-4">4</span>
+              </li>
+              <li class="digit-bin" id="digit-bin-5">
+                <span class="visually-hidden">Bucket 5: </span>
+                <span class="bin-digit" id="bin-digit-5">5</span>
+              </li>
+            </ol>
+
+            <button class="cycle-button previous-button" id="previous-digits-button" type="button" aria-label="Cycle bucket digits backward" aria-controls="digit-bins" aria-describedby="keyboard-instructions">
+              <span aria-hidden="true">&#9664;</span>
+            </button>
+            <button class="drop-button" id="drop-button" type="button" aria-describedby="game-instructions keyboard-instructions">Drop</button>
+            <button class="cycle-button next-button" id="next-digits-button" type="button" aria-label="Cycle bucket digits forward" aria-controls="digit-bins" aria-describedby="keyboard-instructions">
+              <span aria-hidden="true">&#9654;</span>
+            </button>
+          </div>
+
+          <div class="game-help">
+            <p class="game-instructions" id="game-instructions">Drop the ball to enter a digit.</p>
+            <p class="keyboard-instructions" id="keyboard-instructions">Use arrow keys to cycle digits, use <kbd>SPACE</kbd> to drop the ball</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
