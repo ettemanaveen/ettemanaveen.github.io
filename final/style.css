@@ -42,6 +42,7 @@ button {
   color: var(--color-interactive);
   font: inherit;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 button:hover:not(:disabled) {
