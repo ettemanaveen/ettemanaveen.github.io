@@ -468,6 +468,77 @@ button.submit-button:hover:not(:disabled) {
   background: var(--color-interactive);
 }
 
+/* Share mobile grid rows so the original Submit button follows the controls. */
+@media (width < 50rem) {
+  .game-layout {
+    container-type: inline-size;
+    align-content: start;
+    row-gap: 1.5rem;
+    padding: 0 1rem 2rem;
+  }
+
+  .phone-panel,
+  .phone-panel-content,
+  .phone-details,
+  .plinko-panel,
+  .plinko-panel-content {
+    display: contents;
+  }
+
+  /* Keep the phone panel's surface behind its heading, digits, and progress. */
+  .game-layout::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / 4;
+    margin-inline: -1rem;
+    border-bottom: 1px solid var(--color-surface);
+    background-color: var(--color-surface);
+    background-image: var(--background-grid);
+    background-size: 3rem 3rem;
+  }
+
+  .phone-heading,
+  .phone-entry,
+  .phone-progress,
+  .plinko-playfield,
+  .submit-button,
+  .game-help {
+    grid-column: 1;
+    z-index: 1;
+  }
+
+  .phone-heading {
+    grid-row: 1;
+    margin-top: 2.5rem;
+    margin-bottom: calc(clamp(2rem, 5svh, 4rem) - 1.5rem);
+  }
+
+  .phone-entry {
+    grid-row: 2;
+  }
+
+  .phone-progress {
+    grid-row: 3;
+    margin-top: calc(clamp(1.5rem, 3svh, 2.25rem) - 1.5rem);
+    margin-bottom: 2.5rem;
+  }
+
+  .plinko-playfield {
+    grid-row: 4;
+  }
+
+  .submit-button {
+    grid-row: 5;
+    justify-self: center;
+    width: 94%;
+  }
+
+  .game-help {
+    grid-row: 6;
+    margin-top: 0.5rem;
+  }
+}
+
 /* Larger board and side controls on tablets and desktops. */
 @media (min-width: 50rem) {
   .cycle-button {
