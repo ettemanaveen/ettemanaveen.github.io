@@ -307,7 +307,7 @@ button.submit-button:hover:not(:disabled) {
   width: 94%;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(3rem, 1fr) minmax(0, 2fr) minmax(3rem, 1fr);
+  grid-template-columns: 5.25rem minmax(0, 1fr) 5.25rem;
   grid-template-areas:
     "board board board"
     "bins bins bins"
@@ -427,7 +427,8 @@ button.submit-button:hover:not(:disabled) {
 /* Digit cycling and the mobile drop control */
 .cycle-button {
   justify-self: center;
-  width: 3rem;
+  width: 5.25rem;
+  min-height: 5.25rem;
 }
 
 .cycle-button.pressed:not(:disabled) {
@@ -450,8 +451,10 @@ button.submit-button:hover:not(:disabled) {
 
 .drop-button {
   grid-area: drop;
-  justify-self: center;
-  min-width: 5rem;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 5.25rem;
   border-radius: 2rem;
   background: var(--color-interactive);
   color: var(--color-background);
@@ -466,6 +469,11 @@ button.submit-button:hover:not(:disabled) {
 
 /* Larger board and side controls on tablets and desktops. */
 @media (min-width: 50rem) {
+  .cycle-button {
+    width: 3rem;
+    min-height: 3rem;
+  }
+
   .game-header {
     min-height: 5.5rem;
     padding-inline: 2rem;

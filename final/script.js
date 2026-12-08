@@ -110,7 +110,7 @@ function submitEntry(event) {
 }
 
 function rightKeyPressed(event) {
-    if (event.key === "ArrowRight" || event.target.id === "next-digits-button") {
+    if (event.key === "ArrowRight" || event.currentTarget.id === "next-digits-button") {
         if (Number(binDigit1.textContent) > 0) {
             binDigit1.textContent = (Number(binDigit1.textContent) - 1);
         }
@@ -152,7 +152,7 @@ function rightKeyPressed(event) {
 }  
 
 function leftKeyPressed(event) {
-    if (event.key === "ArrowLeft" || event.target.id === "previous-digits-button") {
+    if (event.key === "ArrowLeft" || event.currentTarget.id === "previous-digits-button") {
         if (Number(binDigit1.textContent) < 9) {
             binDigit1.textContent = (Number(binDigit1.textContent) + 1);
         }
@@ -245,7 +245,7 @@ function calcBallDropPath() {
 }
 
 function dropBall(event) {
-    if (event.key === " " || event.target === ballDropButton || event.target === dropButton) {
+    if (event.key === " " || event.currentTarget === ballDropButton || event.currentTarget === dropButton) {
         plinkoBall.style.transform = "translate(0px, 0px)";
         const { path, binIndex } = calcBallDropPath();
         let currentPegIndex = 0;
@@ -330,9 +330,9 @@ function loop(horizontalOffset, verticalOffset, onComplete, startingX, startingY
 // +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
 
 document.addEventListener("keydown", rightKeyPressed);
-document.addEventListener("click", rightKeyPressed);
+document.getElementById("next-digits-button").addEventListener("click", rightKeyPressed);
 document.addEventListener("keydown", leftKeyPressed);
-document.addEventListener("click", leftKeyPressed);
+document.getElementById("previous-digits-button").addEventListener("click", leftKeyPressed);
 ballDropButton.addEventListener("click", dropBall);
 dropButton.addEventListener("click", dropBall);
 document.addEventListener("keydown", dropBall);
