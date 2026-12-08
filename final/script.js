@@ -22,9 +22,28 @@ const landingBins = document.getElementsByClassName("digit-bin");
 const binDigits = document.getElementsByClassName("bin-digit");
 const ballButtons = document.getElementsByClassName("ball-button");
 
+// get phone digits
+const phoneDigit1 = document.getElementById("phone-digit-1");
+const phoneDigit2 = document.getElementById("phone-digit-2");
+const phoneDigit3 = document.getElementById("phone-digit-3");
+const phoneDigit4 = document.getElementById("phone-digit-4");
+const phoneDigit5 = document.getElementById("phone-digit-5");
+const phoneDigit6 = document.getElementById("phone-digit-6");
+const phoneDigit7 = document.getElementById("phone-digit-7");
+const phoneDigit8 = document.getElementById("phone-digit-8");
+const phoneDigit9 = document.getElementById("phone-digit-9");
+const phoneDigit10 = document.getElementById("phone-digit-10");
+
+const phoneDigits = document.getElementsByClassName("phone-digit");
+const submitButton = document.getElementById("submit-button");
+const backspaceButton = document.getElementById("backspace-button");
+
+
 // +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
 // Variables
 // +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
+
+let enteredDigits = "";
 
 class Node {
     constructor(value) {
@@ -35,12 +54,60 @@ class Node {
 }
 
 // +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
-// Helper Functions
+// Functions
 // +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
 
-// +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
-// Main Functions
-// +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
+function updateEntry() {
+
+    phoneDigit1.textContent = enteredDigits[0] || "";
+    phoneDigit2.textContent = enteredDigits[1] || "";
+    phoneDigit3.textContent = enteredDigits[2] || "";
+    phoneDigit4.textContent = enteredDigits[3] || "";
+    phoneDigit5.textContent = enteredDigits[4] || "";
+    phoneDigit6.textContent = enteredDigits[5] || "";
+    phoneDigit7.textContent = enteredDigits[6] || "";
+    phoneDigit8.textContent = enteredDigits[7] || "";
+    phoneDigit9.textContent = enteredDigits[8] || "";
+    phoneDigit10.textContent = enteredDigits[9] || "";
+
+    for (let i = 0; i < phoneDigits.length; i++) {
+        phoneDigits[i].classList.remove("highlight");
+        phoneDigits[i].classList.remove("current-digit");
+    }
+    if (enteredDigits.length < phoneDigits.length) {
+        phoneDigits[enteredDigits.length].classList.add("highlight");
+        phoneDigits[enteredDigits.length].classList.add("current-digit");
+        submitButton.classList.remove("highlight");
+        submitButton.disabled = true;
+    }
+    else if (enteredDigits.length === phoneDigits.length) {
+        submitButton.classList.add("highlight");
+        submitButton.disabled = false;
+    }
+    else if (enteredDigits.length > phoneDigits.length) {
+        submitButton.classList.remove("highlight");
+        submitButton.disabled = true;
+        window.alert("You have entered more than 10 digits. Please backspace to remove extra digits.");
+    }
+
+    backspaceButton.disabled = enteredDigits.length === 0;
+}
+
+function backspace(event) {
+    if (enteredDigits.length > 0) {
+        enteredDigits = enteredDigits.slice(0, -1);
+        updateEntry();
+    }
+}
+
+function submitEntry(event) {
+    if (enteredDigits.length === phoneDigits.length) {
+        console.log(`Submitted phone number: ${enteredDigits}`);
+        window.alert(`Submitted phone number: ${enteredDigits}`);
+        enteredDigits = "";
+        updateEntry();
+    }
+}
 
 function rightKeyPressed(event) {
     if (event.key === "ArrowRight" || event.target.id === "next-digits-button") {
@@ -178,23 +245,86 @@ function calcBallDropPath() {
 }
 
 function dropBall(event) {
-
-    const currentDigits = [
-        Number(binDigit1.textContent),
-        Number(binDigit2.textContent),
-        Number(binDigit3.textContent),
-        Number(binDigit4.textContent),
-        Number(binDigit5.textContent)
-    ];
-
     if (event.key === " " || event.target === ballDropButton || event.target === dropButton) {
+        plinkoBall.style.transform = "translate(0px, 0px)";
         const { path, binIndex } = calcBallDropPath();
-        for (let i = 0; i < path.length; i++) {
-            plinkoBall.style.transform = `translateX(${path[i]}px)`;
+        let currentPegIndex = 0;
+
+        function moveToNextPeg(startingX, startingY) {
+            if (currentPegIndex < path.length - 1) {
+                const nextPegLetter = path[currentPegIndex];
+                const pegIndex = nextPegLetter.charCodeAt(0) - 65;
+                const currentPeg = pegs[pegIndex];
+
+                const ballRect = plinkoBall.getBoundingClientRect();
+                const pegRect = currentPeg.getBoundingClientRect();
+
+                const horizontalOffset =
+                    (pegRect.left + pegRect.width / 2) -
+                    (ballRect.left + ballRect.width / 2);
+
+                const verticalOffset = pegRect.top - ballRect.bottom;
+
+                currentPegIndex++;
+                loop(horizontalOffset, verticalOffset, moveToNextPeg, startingX, startingY);
+            } else {
+                const landingBin = landingBins[binIndex];
+                const ballRect = plinkoBall.getBoundingClientRect();
+                const binRect = landingBin.getBoundingClientRect();
+
+                const horizontalOffset = (binRect.left + binRect.width / 2) - (ballRect.left + ballRect.width / 2);
+
+                const verticalOffset = binRect.bottom - ballRect.bottom - 5;
+
+                loop(horizontalOffset, verticalOffset, (endX, endY) => {
+                    const landedDigitElement = binDigits[binIndex];
+                    const landedDigit = Number(landedDigitElement.textContent);
+                    String(landedDigit);
+
+                    enteredDigits += String(landedDigit);
+
+
+                    updateEntry();
+
+                    console.log(
+                        `Ball landed on digit ${landedDigit} at bin index ${binIndex} and value of enteredDigits: ${enteredDigits}`
+                    );
+
+                    landedDigitElement.classList.add("highlight");
+
+                    setTimeout(() => {
+                        landedDigitElement.classList.remove("highlight");
+                    }, 1000);
+
+                },startingX, startingY);
+            }
         }
 
+        moveToNextPeg(0, 0);
     }
 }
+
+function loop(horizontalOffset, verticalOffset, onComplete, startingX, startingY) {
+    let startTime = null;
+    const duration = 500;
+    function frame(timestamp) {
+        if (startTime === null) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        plinkoBall.style.transform = `translate(${horizontalOffset * progress + startingX}px, ${verticalOffset * progress + startingY}px)`;
+        if (progress < 1) {
+            requestAnimationFrame(frame);
+        }
+        else if (progress === 1) {
+            const endX = horizontalOffset + startingX;
+            const endY = verticalOffset + startingY;
+            onComplete(endX, endY);
+        }
+    }
+
+    requestAnimationFrame(frame);
+}
+
 // +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
 // Event Functions
 // +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
@@ -206,7 +336,21 @@ document.addEventListener("click", leftKeyPressed);
 ballDropButton.addEventListener("click", dropBall);
 dropButton.addEventListener("click", dropBall);
 document.addEventListener("keydown", dropBall);
+backspaceButton.addEventListener("click", backspace);
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Backspace") {
+        backspace(event);
+    }
+});
+submitButton.addEventListener("click", submitEntry);
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        submitEntry(event);
+    }
+});
 
 // +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
 // Execute Functions
 // +-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+
+
+updateEntry();
